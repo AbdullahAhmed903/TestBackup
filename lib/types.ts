@@ -40,39 +40,48 @@ export interface Database {
         Row: {
           id: string
           email: string
-          created_at: string
-          status: string | null
+          subscribed_at: string | null
+          is_active: boolean | null
         }
         Insert: {
           id?: string
           email: string
-          created_at?: string
-          status?: string | null
+          subscribed_at?: string | null
+          is_active?: boolean | null
         }
         Update: {
           email?: string
-          status?: string | null
+          is_active?: boolean | null
         }
       }
       contact_submissions: {
         Row: {
           id: string
-          name: string | null
-          email: string | null
-          message: string | null
-          created_at: string
-          status: string | null
+          full_name: string
+          email: string
+          inquiry_type: string
+          phone_number: string | null
+          message: string
+          agreed_to_policy: boolean
+          submitted_at: string | null
         }
         Insert: {
           id?: string
-          name?: string | null
-          email?: string | null
-          message?: string | null
-          created_at?: string
-          status?: string | null
+          full_name: string
+          email: string
+          inquiry_type: string
+          phone_number?: string | null
+          message: string
+          agreed_to_policy?: boolean
+          submitted_at?: string | null
         }
         Update: {
-          status?: string | null
+          full_name?: string
+          email?: string
+          inquiry_type?: string
+          phone_number?: string | null
+          message?: string
+          agreed_to_policy?: boolean
         }
       }
     }
